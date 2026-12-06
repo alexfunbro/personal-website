@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Iskander Bekishev — Information Systems student at KBTU</title>
+  <meta name="description" content="Personal website of Iskander Bekishev: education, projects, interests and plans.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="index">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-internal><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 12 12)"/></svg><span data-i18n="brand">Iskander Bekishev</span></a>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" data-i18n-attr="aria-label:lang.kk" aria-label="Қазақша">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" data-i18n-attr="aria-label:lang.ru" aria-label="Русский">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" data-i18n-attr="aria-label:lang.en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.label" aria-label="Open or close the menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-internal data-page-link="index" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-internal data-page-link="education" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-internal data-page-link="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="interests.html" data-internal data-page-link="interests" data-i18n="nav.interests">Interests</a></li>
+          <li><a href="plans.html" data-internal data-page-link="plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" data-internal data-page-link="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <section class="hero" aria-labelledby="home-title">
+        <div>
+          <p class="kicker" data-i18n="home.kicker">Information Systems · KBTU</p>
+          <h1 id="home-title" data-i18n="home.title">Hi, I&#x27;m Iskander</h1>
+          <p class="lead" data-i18n="home.lead">I am a third-year Information Systems student at Kazakh-British Technical University in Almaty, originally from Ekibastuz. I build web back ends with Django, iOS apps with SwiftUI, and I am curious about data and astronomy.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="projects.html" data-internal data-i18n="home.cta.projects">See my projects</a>
+            <a class="btn btn-secondary" href="contact.html" data-internal data-i18n="home.cta.contact">Contact me</a>
+          </div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="34" fill="currentColor" opacity=".9"/>
+        <ellipse cx="100" cy="100" rx="88" ry="26" fill="none" stroke="currentColor" stroke-width="3" opacity=".55" transform="rotate(-22 100 100)"/>
+        <circle cx="32" cy="38" r="3" fill="currentColor" opacity=".6"/><circle cx="170" cy="30" r="2" fill="currentColor" opacity=".5"/>
+        <circle cx="160" cy="168" r="3" fill="currentColor" opacity=".6"/><circle cx="24" cy="160" r="2" fill="currentColor" opacity=".5"/>
+        <circle cx="185" cy="104" r="1.8" fill="currentColor" opacity=".5"/><circle cx="60" cy="186" r="1.8" fill="currentColor" opacity=".5"/>
+      </svg>
+      </section>
+
+      <section aria-labelledby="glance-title">
+        <h2 id="glance-title" data-i18n="home.glance">At a glance</h2>
+        <div class="grid">
+        <article class="card reveal">
+          <h3 data-i18n="home.g1.h">Studying</h3>
+          <p data-i18n="home.g1.p">Bachelor&#x27;s in Information Systems at KBTU, expected graduation in 2028.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="home.g2.h">Building</h3>
+          <p data-i18n="home.g2.p">An IELTS preparation app (team project), a website for an English tutor and my own iOS game idea.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="home.g3.h">Curious about</h3>
+          <p data-i18n="home.g3.p">Astronomy and astrophysics, the history of Kazakhstan, football and playing the guitar.</p>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.rights">Iskander Bekishev. Personal website, built as KBTU Software Engineering coursework.</span></p>
+      <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

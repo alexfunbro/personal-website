@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Interests — Iskander Bekishev</title>
+  <meta name="description" content="Hobbies, achievements and extracurricular activities.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="interests">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-internal><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 12 12)"/></svg><span data-i18n="brand">Iskander Bekishev</span></a>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" data-i18n-attr="aria-label:lang.kk" aria-label="Қазақша">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" data-i18n-attr="aria-label:lang.ru" aria-label="Русский">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" data-i18n-attr="aria-label:lang.en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.label" aria-label="Open or close the menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-internal data-page-link="index" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-internal data-page-link="education" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-internal data-page-link="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="interests.html" data-internal data-page-link="interests" data-i18n="nav.interests">Interests</a></li>
+          <li><a href="plans.html" data-internal data-page-link="plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" data-internal data-page-link="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <h1 data-i18n="int.title">Interests</h1>
+      <p class="lead" data-i18n="int.lead">What I do outside of lectures.</p>
+
+      <section aria-labelledby="hobbies-title">
+        <h2 id="hobbies-title" data-i18n="int.hobbies.h">Hobbies</h2>
+        <div class="grid">
+        <article class="card reveal">
+          <h3 data-i18n="int.guitar.h">Guitar</h3>
+          <p data-i18n="int.guitar.p">Playing since 2021. Currently learning blues improvisation.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="int.astro.h">Astronomy</h3>
+          <p data-i18n="int.astro.p">Astronomy and astrophysics are the topics I read about most.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="int.football.h">Football</h3>
+          <p data-i18n="int.football.p">I play and follow football.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="int.history.h">History</h3>
+          <p data-i18n="int.history.p">Especially the history of Kazakhstan, an interest since school.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="int.music.h">Music</h3>
+          <p data-i18n="int.music.p">Soul, indie rock and Kino.</p>
+        </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="ach-title">
+        <h2 id="ach-title" data-i18n="int.ach.h">Achievements and activities</h2>
+        <ol class="timeline">
+          <li class="reveal"><h3 data-i18n="int.ach1.h">Debating and history of Kazakhstan</h3><p class="when" data-i18n="int.ach1.when">School years</p><p data-i18n="int.ach1.p">Took prize places at regional (oblast-level) competitions.</p></li>
+          <li class="reveal"><h3 data-i18n="int.ach2.h">Breakdance</h3><p class="when" data-i18n="int.ach2.when">Childhood</p><p data-i18n="int.ach2.p">Danced breakdance and took prize places at city competitions in Ekibastuz.</p></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.rights">Iskander Bekishev. Personal website, built as KBTU Software Engineering coursework.</span></p>
+      <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

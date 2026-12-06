@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projects — Iskander Bekishev</title>
+  <meta name="description" content="Projects and skills: iOS, Django, web development and data.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-internal><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 12 12)"/></svg><span data-i18n="brand">Iskander Bekishev</span></a>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" data-i18n-attr="aria-label:lang.kk" aria-label="Қазақша">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" data-i18n-attr="aria-label:lang.ru" aria-label="Русский">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" data-i18n-attr="aria-label:lang.en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.label" aria-label="Open or close the menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-internal data-page-link="index" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-internal data-page-link="education" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-internal data-page-link="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="interests.html" data-internal data-page-link="interests" data-i18n="nav.interests">Interests</a></li>
+          <li><a href="plans.html" data-internal data-page-link="plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" data-internal data-page-link="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <h1 data-i18n="proj.title">Projects</h1>
+      <p class="lead" data-i18n="proj.lead">Things I have built or am building. I only describe my own part of team projects.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <h3 data-i18n="p1.h">IELTS Mate</h3>
+          <p data-i18n="p1.p">An IELTS preparation platform with a website and an iOS app that share one Django back end.</p>
+          <p class="meta"><strong data-i18n="proj.role">My role</strong>: <span data-i18n="p1.role">Team project. I build the SwiftUI iOS app and the speaking-practice features with Azure Speech pronunciation assessment, and I work on the website.</span></p>
+          <p class="meta"><strong data-i18n="proj.status">Status</strong>: <span data-i18n="p1.status">Final course project, December 2026</span></p>
+          <ul class="tags"><li>SwiftUI</li><li>Django</li><li>Azure Speech</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="p2.h">English tutor website</h3>
+          <p data-i18n="p2.p">A website for a private English tutor in Ekibastuz: IELTS and UNT preparation, conversational English, lesson formats and how to sign up.</p>
+          <p class="meta"><strong data-i18n="proj.role">My role</strong>: <span data-i18n="p2.role">Solo project: design and development.</span></p>
+          <p class="meta"><strong data-i18n="proj.status">Status</strong>: <span data-i18n="p2.status">In progress</span></p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="p3.h">Pixel-art story game for iOS</h3>
+          <p data-i18n="p3.p">A 2D pixel-art game about the near future: an ordinary person is slowly drawn into a criminal and political world, with several endings.</p>
+          <p class="meta"><strong data-i18n="proj.role">My role</strong>: <span data-i18n="p3.role">Solo pet project: story, design and code.</span></p>
+          <p class="meta"><strong data-i18n="proj.status">Status</strong>: <span data-i18n="p3.status">Early stage</span></p>
+          <ul class="tags"><li>Swift</li><li>SpriteKit</li><li>Pixel art</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="p4.h">This website</h3>
+          <p data-i18n="p4.p">A trilingual static website built with an AI coding assistant as a Software Engineering assignment: requirements, UML, testing and deployment.</p>
+          <p class="meta"><strong data-i18n="proj.role">My role</strong>: <span data-i18n="p4.role">Solo project: requirements, review, testing, deployment.</span></p>
+          <p class="meta"><strong data-i18n="proj.status">Status</strong>: <span data-i18n="p4.status">Live</span></p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>i18n</li></ul>
+        </article>
+      </div>
+
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title" data-i18n="proj.skills.h">Skills</h2>
+        <dl class="facts">
+          <dt data-i18n="proj.skills.lang">Languages</dt><dd>Java, Python, Swift, SQL, JavaScript</dd>
+          <dt data-i18n="proj.skills.fw">Frameworks</dt><dd>Django, Angular, SwiftUI</dd>
+          <dt data-i18n="proj.skills.db">Databases</dt><dd>PostgreSQL, MySQL, SQLite</dd>
+        </dl>
+        <p class="actions"><a class="btn btn-secondary" href="https://github.com/alexfunbro" target="_blank" rel="noopener noreferrer" data-i18n="proj.code">More code on GitHub</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.rights">Iskander Bekishev. Personal website, built as KBTU Software Engineering coursework.</span></p>
+      <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

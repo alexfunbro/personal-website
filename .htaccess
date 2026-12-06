@@ -1,0 +1,30 @@
+# Apache settings for InfinityFree hosting
+
+# Serve all text as UTF-8 (Kazakh and Cyrillic letters, NFR-08)
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg .md
+
+# Custom trilingual error page (FR-10)
+ErrorDocument 404 /404.html
+
+# Force HTTPS (NFR-05)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Security headers (ignored silently if mod_headers is unavailable)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Do not list directory contents, do not serve repository/docs files
+Options -Indexes
+<FilesMatch "\.(md|mmd|git.*)$">
+  Require all denied
+</FilesMatch>
