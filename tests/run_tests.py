@@ -93,13 +93,15 @@ with sync_playwright() as p:
 
     # TC-08 responsive: no horizontal overflow at 320/375/768/1920
     bad = []
-    for w in (320, 375, 768, 1920):
+    for w in (320, 375, 768, 1024, 1140, 1920):
         page.set_viewport_size({"width": w, "height": 900})
         for n in PAGES:
             page.goto(f"{BASE}/{n}.html?lang=kk")
             sw = page.evaluate("document.documentElement.scrollWidth")
             if sw > w: bad.append(f"{n}@{w}px={sw}")
-    record("TC-08", "Responsive: no horizontal scroll at 320, 375, 768, 1920 px (all pages, Kazakh = longest text)", "AC-08", not bad, ", ".join(bad) or "24 page/width combinations OK")
+            hh = page.evaluate("document.querySelector('.site-header').offsetHeight")
+            if w >= 1140 and hh > 80: bad.append(f"{n}@{w}px header wraps ({hh}px)")
+    record("TC-08", "Responsive: no horizontal scroll at 320/375/768/1024/1140/1920 px and one-row header on desktop (Kazakh = longest text)", "AC-08", not bad, ", ".join(bad) or "36 page/width combinations OK")
 
     # TC-09 hamburger menu
     page.set_viewport_size({"width": 375, "height": 812})

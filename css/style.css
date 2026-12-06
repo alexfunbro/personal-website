@@ -105,6 +105,7 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: center;
   gap: .5rem;
   margin-right: auto;
+  white-space: nowrap;
 }
 .brand svg { width: 26px; height: 26px; color: var(--accent); }
 
@@ -122,6 +123,7 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--muted);
   text-decoration: none;
   font-size: .95rem;
+  white-space: nowrap;
 }
 .site-nav a:hover { color: var(--text); background: var(--accent-soft); }
 .site-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
@@ -157,7 +159,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .menu-toggle svg { width: 22px; height: 22px; }
 
-@media (max-width: 959px) {
+@media (max-width: 1139px) {
   .header-inner { flex-wrap: wrap; padding-block: .5rem; }
   .js .menu-toggle { display: inline-grid; place-items: center; order: 2; }
   .lang-switch { order: 1; }

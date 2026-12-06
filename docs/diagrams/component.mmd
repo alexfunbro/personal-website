@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph ROOT["Web root: htdocs on InfinityFree (Apache)"]
+        HT[".htaccess<br/>UTF-8, 404, HTTPS, headers"]
+        subgraph PAGES["HTML pages"]
+            P1[index.html]
+            P2[education.html]
+            P3[projects.html]
+            P4[interests.html]
+            P5[plans.html]
+            P6[contact.html]
+            P7[404.html]
+        end
+        CSS["css/style.css<br/>tokens, layout, dark mode"]
+        MAIN["js/main.js<br/>language engine, menu,<br/>active link, reveal"]
+        DICT["js/i18n.js<br/>en / ru / kk dictionaries"]
+        FORM["js/contact.js<br/>validation, mailto"]
+    end
+    LS[("Browser localStorage<br/>key: lang")]
+    MAIL["Visitor's mail app"]
+    PAGES --> CSS
+    PAGES --> MAIN
+    P6 --> FORM
+    MAIN -->|reads strings| DICT
+    FORM -->|messages via Site.t| MAIN
+    MAIN -->|save / read language| LS
+    FORM -->|mailto: link| MAIL
+    HT -.->|ErrorDocument 404| P7

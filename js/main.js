@@ -142,7 +142,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { close(); toggle.focus(); }
     });
-    window.matchMedia("(min-width: 960px)").addEventListener("change", function (mq) {
+    window.matchMedia("(min-width: 1140px)").addEventListener("change", function (mq) {
       if (mq.matches) { close(); }
     });
   }
