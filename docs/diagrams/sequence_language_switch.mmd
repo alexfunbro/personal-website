@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Visitor
+    participant B as Browser
+    participant M as main.js
+    participant I as i18n.js (translations)
+    participant LS as localStorage
+    Visitor->>B: open page (optionally ?lang=kk)
+    B->>M: DOMContentLoaded
+    M->>M: read ?lang= parameter
+    alt no valid ?lang=
+        M->>LS: getItem("lang")
+        alt nothing stored
+            M->>B: navigator.language
+        end
+    end
+    M->>I: translations[lang]
+    M->>B: set html lang, title, meta description
+    M->>B: fill every [data-i18n] / [data-i18n-attr]
+    M->>B: append ?lang= to nav links
+    Visitor->>B: click "RU"
+    B->>M: click handler
+    M->>LS: setItem("lang", "ru")
+    M->>I: translations["ru"]
+    M->>B: re-render texts, update URL (history.replaceState)

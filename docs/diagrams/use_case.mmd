@@ -1,0 +1,24 @@
+flowchart LR
+    V([Visitor])
+    O([Site owner: Iskander])
+    subgraph SYS["Personal website (static, InfinityFree)"]
+        UC1((View home / intro))
+        UC2((Read education and subjects))
+        UC3((Browse projects))
+        UC4((Read interests and achievements))
+        UC5((Read future plans))
+        UC6((Switch language KZ / RU / EN))
+        UC7((Send message via contact form))
+        UC8((Validate form input))
+        UC9((Deploy release via File Manager / FTP))
+    end
+    V --> UC1
+    V --> UC2
+    V --> UC3
+    V --> UC4
+    V --> UC5
+    V --> UC6
+    V --> UC7
+    UC7 -. include .-> UC8
+    UC1 -. extend .-> UC6
+    O --> UC9
