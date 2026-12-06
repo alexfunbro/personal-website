@@ -185,7 +185,8 @@
           h.appendChild(space);
         }
         var word = document.createElement("span");
-        word.className = "word";           // keeps a word on one line
+        // short words stay on one line; very long words (e.g. Kazakh) may break on narrow phones
+        word.className = Array.from(words[w]).length > 10 ? "word long" : "word";
         word.setAttribute("aria-hidden", "true");
         var chars = Array.from(words[w]);
         for (var c = 0; c < chars.length; c++) {

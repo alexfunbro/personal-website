@@ -329,6 +329,7 @@ p { margin: 0 0 1em; }
 .wiggle .ch { display: inline-block; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1), color .25s; }
 .wiggle .ch:hover { transform: translateY(-10px) rotate(-8deg); color: var(--pink); }
 .wiggle .word { display: inline-block; white-space: nowrap; }
+.wiggle .word.long { display: inline; white-space: normal; }
 .wiggle .sp { display: inline; }
 .hero h1 { color: var(--text); text-shadow: 4px 4px 0 var(--pink-deep); }
 .hero h1 .ch { animation: bounce-in .7s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i) * 35ms); }

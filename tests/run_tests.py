@@ -168,7 +168,8 @@ with sync_playwright() as p:
     for n in PAGES + ["404"]:
         for lang in ("en", "kk"):
             apage.goto(f"{BASE}/{n}.html?lang={lang}")
-            apage.wait_for_timeout(700)
+            apage.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            apage.wait_for_timeout(1500)  # let reveal/fade-in animations finish before measuring contrast
             apage.add_script_tag(content=axe_src)
             res = apage.evaluate("async () => (await axe.run(document, {runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa']})).violations.map(v => v.id + ':' + v.nodes.length)")
             if res: viol[f"{n}/{lang}"] = res

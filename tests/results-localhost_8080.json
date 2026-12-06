@@ -52,8 +52,8 @@
     "id": "TC-08",
     "name": "Responsive: no horizontal scroll at 320/375/768/1024/1140/1920 px and one-row header on desktop (Kazakh = longest text)",
     "ac": "AC-08",
-    "result": "FAIL",
-    "detail": "interests@320px=420, interests@375px=420"
+    "result": "PASS",
+    "detail": "36 page/width combinations OK"
   },
   {
     "id": "TC-09",
@@ -123,7 +123,7 @@
     "name": "Performance: total transferred size per page < 500 KB",
     "ac": "NFR-06",
     "result": "PASS",
-    "detail": "max 10.0 KB ({\"index\": 10.0, \"education\": 10.0, \"projects\": 10.0, \"interests\": 10.0, \"plans\": 10.0, \"contact\": 3.4})"
+    "detail": "max 10.1 KB ({\"index\": 10.1, \"education\": 10.1, \"projects\": 7.8, \"interests\": 10.1, \"plans\": 10.1, \"contact\": 3.4})"
   },
   {
     "id": "TC-19",
