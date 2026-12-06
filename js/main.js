@@ -89,8 +89,11 @@
     // keep the language on internal links so shared URLs open in the same language
     var links = document.querySelectorAll("a[data-internal]");
     for (var l = 0; l < links.length; l++) {
-      var href = links[l].getAttribute("href").split("?")[0].split("#")[0];
-      links[l].setAttribute("href", href + "?lang=" + lang);
+      var raw = links[l].getAttribute("href");
+      var hashIndex = raw.indexOf("#");
+      var hash = hashIndex === -1 ? "" : raw.slice(hashIndex);
+      var path = raw.split("#")[0].split("?")[0];
+      links[l].setAttribute("href", path + "?lang=" + lang + hash);
     }
 
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang: lang } }));
@@ -139,7 +142,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { close(); toggle.focus(); }
     });
-    window.matchMedia("(min-width: 768px)").addEventListener("change", function (mq) {
+    window.matchMedia("(min-width: 960px)").addEventListener("change", function (mq) {
       if (mq.matches) { close(); }
     });
   }

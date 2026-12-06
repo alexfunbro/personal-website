@@ -11,7 +11,8 @@
   --accent: #3a3fb8;        /* deep indigo, "night sky" accent */
   --accent-soft: #eceefc;
   --border: #e3e5ee;
-  --focus: #f0a500;
+  --focus: #b45f00;          /* 4.3:1 on --bg (WCAG 1.4.11) */
+  --field-border: #8a8fa3;   /* 3:1 on --surface */
   --error: #b3261e;
   --ok: #1e6b3a;
   --radius: 12px;
@@ -33,6 +34,8 @@
     --error: #ff8a80;
     --ok: #7fd49b;
     --shadow: none;
+    --focus: #f0a500;
+    --field-border: #6c7299;
   }
 }
 
@@ -154,17 +157,20 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .menu-toggle svg { width: 22px; height: 22px; }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .header-inner { flex-wrap: wrap; padding-block: .5rem; }
-  .menu-toggle { display: inline-grid; place-items: center; order: 2; }
+  .js .menu-toggle { display: inline-grid; place-items: center; order: 2; }
   .lang-switch { order: 1; }
-  .site-nav { order: 3; width: 100%; display: none; }
-  .site-nav.open { display: block; }
+  .site-nav { order: 3; width: 100%; }
+  .js .site-nav { display: none; }
+  .js .site-nav.open { display: block; }
   .site-nav ul { flex-direction: column; padding-bottom: .5rem; }
+  html:not(.js) .site-nav ul { flex-direction: row; flex-wrap: wrap; }
   .site-nav a { padding: .7rem .75rem; font-size: 1rem; }
 }
 
 /* ---------- Main ---------- */
+main, :target { scroll-margin-top: 88px; }
 main { flex: 1; padding-block: clamp(2rem, 6vw, 4rem); }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 .6em; }
@@ -281,7 +287,7 @@ dl.facts dd { margin: 0; }
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 10px;
   padding: .65rem .8rem;
 }
@@ -335,3 +341,7 @@ dl.facts dd { margin: 0; }
   border: 0;
 }
 .form-status.is-error { color: var(--error); }
+
+/* Without JavaScript the mailto form cannot work: hide it and keep the email link */
+html:not(.js) #contact-form { display: none; }
+.js .no-js-note { display: none; }
