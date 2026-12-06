@@ -18,9 +18,9 @@
     <div class="container header-inner">
       <a class="brand" href="index.html" data-internal><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 12 12)"/></svg><span data-i18n="brand">Iskander Bekishev</span></a>
       <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Choose language">
-        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" data-i18n-attr="aria-label:lang.kk" aria-label="Қазақша">KZ</button>
-        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" data-i18n-attr="aria-label:lang.ru" aria-label="Русский">RU</button>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en" data-i18n-attr="aria-label:lang.en" aria-label="English">EN</button>
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" title="Қазақша">KZ<span class="sr-only"> — Қазақша</span></button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" title="Русский">RU<span class="sr-only"> — Русский</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN<span class="sr-only"> — English</span></button>
       </div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.label" aria-label="Open or close the menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
@@ -40,6 +40,7 @@
     <div class="container">
       <h1 data-i18n="plans.title">Plans</h1>
       <p class="lead" data-i18n="plans.lead">Where I want to go next.</p>
+      <h2 class="sr-only" data-i18n="plans.list">My plans</h2>
       <div class="grid">
         <article class="card reveal">
           <h3 data-i18n="plans.near.h">Next two years</h3>
