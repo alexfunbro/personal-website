@@ -1,0 +1,135 @@
+[
+  {
+    "id": "TC-01",
+    "name": "All 6 main pages load (HTTP 200, exactly one h1)",
+    "ac": "AC-01, AC-04, AC-05",
+    "result": "PASS",
+    "detail": "6/6 pages OK"
+  },
+  {
+    "id": "TC-02",
+    "name": "Navigation: 6 links on every page, active page marked with aria-current",
+    "ac": "NFR-02",
+    "result": "PASS",
+    "detail": "36 links checked"
+  },
+  {
+    "id": "TC-03",
+    "name": "Language switch KZ/RU/EN updates text, <html lang> and button state",
+    "ac": "AC-02",
+    "result": "PASS",
+    "detail": "3 languages OK"
+  },
+  {
+    "id": "TC-04",
+    "name": "Chosen language persists after navigation, direct URL and reload",
+    "ac": "AC-03",
+    "result": "PASS",
+    "detail": "kk/kk/kk"
+  },
+  {
+    "id": "TC-05",
+    "name": "?lang=ru opens Russian version with translated <title>",
+    "ac": "AC-02",
+    "result": "PASS",
+    "detail": "Проекты — Искандер Бекишев"
+  },
+  {
+    "id": "TC-06",
+    "name": "Translation completeness: same keys in kk/ru/en, no empty values, no undefined keys",
+    "ac": "FR-08",
+    "result": "PASS",
+    "detail": "152 keys x 3 languages; missing=0; empty=0; undefined=0"
+  },
+  {
+    "id": "TC-07",
+    "name": "UTF-8 and Kazakh-specific letters render on Kazakh page",
+    "ac": "NFR-08",
+    "result": "PASS",
+    "detail": "charset=UTF-8; letters found: әғқңөұүі"
+  },
+  {
+    "id": "TC-08",
+    "name": "Responsive: no horizontal scroll at 320, 375, 768, 1920 px (all pages, Kazakh = longest text)",
+    "ac": "AC-08",
+    "result": "PASS",
+    "detail": "24 page/width combinations OK"
+  },
+  {
+    "id": "TC-09",
+    "name": "Mobile hamburger opens/closes the menu, aria-expanded updates, Escape closes",
+    "ac": "AC-08",
+    "result": "PASS",
+    "detail": "before hidden=True, open=True, aria-expanded=true, esc closed=True"
+  },
+  {
+    "id": "TC-10",
+    "name": "Empty form: 3 error messages, aria-invalid, focus on first invalid field",
+    "ac": "AC-06",
+    "result": "PASS",
+    "detail": "focus=name; aria-invalid=['true', 'true', 'true']"
+  },
+  {
+    "id": "TC-11",
+    "name": "Invalid email rejected; error text re-translated when language changes",
+    "ac": "AC-06",
+    "result": "PASS",
+    "detail": "en='Please enter a valid email address, for example name@example.com.' | kk='Дұрыс электрондық пошта енгізіңіз, мысалы name@example.com.'"
+  },
+  {
+    "id": "TC-12",
+    "name": "Valid form: success status shown, no errors, mailto hand-off (no server request)",
+    "ac": "AC-07",
+    "result": "PASS",
+    "detail": "status='Your email app should open now. If it does not, write to bekiseviskander@gmail.com.'"
+  },
+  {
+    "id": "TC-13",
+    "name": "Unknown URL returns 404 with trilingual error page and link Home",
+    "ac": "AC-10",
+    "result": "FAIL",
+    "detail": "status=404, home link=False, kk text=False"
+  },
+  {
+    "id": "TC-14",
+    "name": "Keyboard: Tab focuses skip link first with visible outline; Enter jumps to #main",
+    "ac": "AC-09",
+    "result": "PASS",
+    "detail": "first=skip-link, outline=solid, hash=#main"
+  },
+  {
+    "id": "TC-15",
+    "name": "axe-core WCAG 2.1 A/AA scan, 7 pages x 2 languages",
+    "ac": "NFR-03",
+    "result": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "id": "TC-16",
+    "name": "Links: no http:// links; external links use target=_blank rel=noopener",
+    "ac": "NFR-05, AC-05",
+    "result": "PASS",
+    "detail": "all links OK"
+  },
+  {
+    "id": "TC-17",
+    "name": "Security: CSP meta on every page; no inline scripts, styles or event handlers",
+    "ac": "NFR-05",
+    "result": "PASS",
+    "detail": "7 pages OK"
+  },
+  {
+    "id": "TC-18",
+    "name": "Performance: total transferred size per page < 500 KB",
+    "ac": "NFR-06",
+    "result": "PASS",
+    "detail": "max 37.3 KB ({\"index\": 7.2, \"education\": 6.8, \"projects\": 37.3, \"interests\": 5.7, \"plans\": 5.1, \"contact\": 7.2})"
+  },
+  {
+    "id": "TC-19",
+    "name": "No JavaScript console errors during the whole run",
+    "ac": "NFR-07",
+    "result": "FAIL",
+    "detail": "Failed to load resource: the server responded with a status of 404 (File not found); Failed to load resource: the server responded with a status of 404 (File not found)"
+  }
+]

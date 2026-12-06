@@ -5,7 +5,7 @@ Static personal website of Iskander Bekishev (KBTU, Information Systems). Pages:
 
 ## Commands
 - Run locally: `python3 -m http.server 8080` and open `http://localhost:8080`
-- Smoke test (screenshots, console errors, overflow): `python3 tests/smoke.py http://localhost:8080`
+- Test suite (19 automated checks incl. axe-core): `python3 tests/run_tests.py http://localhost:8080`
 - Release: zip the web files (`*.html`, `css/`, `js/`, `favicon.svg`, `.htaccess`) and upload to `htdocs/`
 
 ## Conventions
