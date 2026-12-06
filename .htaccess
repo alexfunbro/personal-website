@@ -21,6 +21,12 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # The host caches everything for 30 days; HTML must be revalidated so a redeploy is
+  # visible at once. CSS/JS are versioned (?v=N) and can stay cached.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+  </FilesMatch>
 </IfModule>
 
 # Do not list directory contents, do not serve repository/docs files
