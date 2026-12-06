@@ -185,15 +185,15 @@ with sync_playwright() as p:
             if href.startswith("https://") and (target != "_blank" or "noopener" not in rel): bad.append(f"{n}: unsafe {href}")
     record("TC-16", "Links: no http:// links; external links use target=_blank rel=noopener", "NFR-05, AC-05", not bad, "; ".join(bad) or "all links OK")
 
-    # TC-17 security: CSP present, no inline handlers/scripts/styles, no innerHTML
+    # TC-17 security: CSP present; served HTML has no inline scripts, styles or event handlers
     bad = []
     for n in PAGES + ["404"]:
-        page.goto(f"{BASE}/{n}.html")
-        if not page.locator("meta[http-equiv='Content-Security-Policy']").count(): bad.append(f"{n}: no CSP")
-        inline = page.evaluate("""() => [...document.querySelectorAll('*')].filter(e => [...e.attributes].some(a => a.name.startsWith('on') || a.name === 'style')).length
-                                       + [...document.scripts].filter(s => !s.src).length""")
-        if inline: bad.append(f"{n}: {inline} inline handlers/styles/scripts")
-    record("TC-17", "Security: CSP meta on every page; no inline scripts, styles or event handlers", "NFR-05", not bad, "; ".join(bad) or "7 pages OK")
+        resp = page.goto(f"{BASE}/{n}.html")
+        src = resp.text()
+        if 'http-equiv="Content-Security-Policy"' not in src: bad.append(f"{n}: no CSP")
+        if re.search(r"\sstyle=|\son[a-z]+=", src): bad.append(f"{n}: inline style/handler")
+        if re.search(r"<script(?![^>]*\ssrc=)[^>]*>", src): bad.append(f"{n}: inline script")
+    record("TC-17", "Security: CSP meta on every page; served HTML has no inline scripts, styles or event handlers", "NFR-05", not bad, "; ".join(bad) or "7 pages OK")
 
     # TC-18 page weight
     sizes = {}

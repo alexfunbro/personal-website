@@ -4,6 +4,7 @@ Trilingual (Kazakh / Russian / English) static personal website, built for the K
 
 - **Live:** see `04_Demo.txt` in the submission (InfinityFree subdomain, HTTPS)
 - **Stack:** HTML5, one CSS file, vanilla JavaScript. No framework, no build step, no backend.
+- **Look:** pink & black, display font Unbounded, animated marquee, sticker cards, moving blobs, letter wobble; all motion is switched off for visitors who ask for reduced motion.
 
 ## Structure
 
@@ -13,6 +14,7 @@ css/style.css        design tokens (CSS custom properties), layout, dark mode, a
 js/i18n.js           all translatable strings: window.TRANSLATIONS = { en, ru, kk }
 js/main.js           language engine, mobile menu, active link, reveal animation
 js/contact.js        contact form validation and mailto: hand-off
+fonts/               self-hosted Unbounded, Onest, JetBrains Mono (woff2 + OFL licences)
 favicon.svg          site icon (original)
 .htaccess            UTF-8, custom 404, HTTPS redirect, security headers
 docs/                requirements, design notes, Mermaid UML sources (docs/diagrams/*.mmd)
@@ -34,7 +36,7 @@ Opening the files directly with `file://` also works, except that `localStorage`
 
 1. Create a free InfinityFree account and a hosting account with a free subdomain (no purchased domain).
 2. Open **Control Panel → Online File Manager** (or connect by FTP with the credentials from the client area).
-3. Upload the contents of the release ZIP (everything except `docs/`, `README.md`, `AGENTS.md`, `LICENSE`) into the `htdocs/` folder. `.htaccess` must be uploaded too.
+3. Upload the contents of the release ZIP (HTML files, `css/`, `js/`, `fonts/`, `favicon.svg`, `.htaccess`) into the `htdocs/` folder. `.htaccess` must be uploaded too.
 4. In the client area, make sure SSL is active for the subdomain, then open the `https://` address.
 5. Check every page in all three languages on desktop and on a phone.
 
@@ -49,4 +51,12 @@ If the HTTPS redirect in `.htaccess` causes a redirect loop before SSL is active
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Personal text content © 2026 Iskander Bekishev. No third-party code, images or fonts are used; icons are original inline SVG.
+Code: MIT (see `LICENSE`). Personal text content © 2026 Iskander Bekishev. Icons are original inline SVG.
+
+Third-party components (only these):
+
+| Component | Source | Licence |
+|---|---|---|
+| Unbounded font (weight 800) | googlefonts/unbounded via @fontsource/unbounded | SIL Open Font License 1.1 (`fonts/LICENSE-unbounded.txt`) |
+| Onest font (400, 700) | simpals/onest via @fontsource/onest | SIL Open Font License 1.1 (`fonts/LICENSE-onest.txt`) |
+| JetBrains Mono font (500) | JetBrains/JetBrainsMono via @fontsource/jetbrains-mono | SIL Open Font License 1.1 (`fonts/LICENSE-jetbrains-mono.txt`) |

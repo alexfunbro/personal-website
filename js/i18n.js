@@ -2,6 +2,7 @@
    Keys are stable; add a language by adding a new top-level object. */
 window.TRANSLATIONS = {
   "en": {
+    "marquee": "Information Systems ✦ KBTU ✦ iOS & Django ✦ guitar since 2021 ✦ astronomy ✦ football ✦ Ekibastuz → Almaty ✦ ",
     "skip": "Skip to content",
     "brand": "Iskander Bekishev",
     "nav.label": "Main navigation",
@@ -156,6 +157,7 @@ window.TRANSLATIONS = {
     "nf.home": "Back to the home page"
   },
   "ru": {
+    "marquee": "Информационные системы ✦ KBTU ✦ iOS и Django ✦ гитара с 2021 ✦ астрономия ✦ футбол ✦ Экибастуз → Алматы ✦ ",
     "skip": "Перейти к содержанию",
     "brand": "Искандер Бекишев",
     "nav.label": "Основная навигация",
@@ -310,6 +312,7 @@ window.TRANSLATIONS = {
     "nf.home": "Вернуться на главную"
   },
   "kk": {
+    "marquee": "Ақпараттық жүйелер ✦ ҚБТУ ✦ iOS және Django ✦ 2021 жылдан гитара ✦ астрономия ✦ футбол ✦ Екібастұз → Алматы ✦ ",
     "skip": "Мазмұнға өту",
     "brand": "Искандер Бекишев",
     "nav.label": "Негізгі навигация",

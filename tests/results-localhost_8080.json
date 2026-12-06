@@ -39,7 +39,7 @@
     "name": "Translation completeness: same keys in kk/ru/en, no empty values, no undefined keys",
     "ac": "FR-08",
     "result": "PASS",
-    "detail": "152 keys x 3 languages; missing=0; empty=0; undefined=0"
+    "detail": "153 keys x 3 languages; missing=0; empty=0; undefined=0"
   },
   {
     "id": "TC-07",
@@ -52,8 +52,8 @@
     "id": "TC-08",
     "name": "Responsive: no horizontal scroll at 320/375/768/1024/1140/1920 px and one-row header on desktop (Kazakh = longest text)",
     "ac": "AC-08",
-    "result": "PASS",
-    "detail": "36 page/width combinations OK"
+    "result": "FAIL",
+    "detail": "interests@320px=420, interests@375px=420"
   },
   {
     "id": "TC-09",
@@ -113,7 +113,7 @@
   },
   {
     "id": "TC-17",
-    "name": "Security: CSP meta on every page; no inline scripts, styles or event handlers",
+    "name": "Security: CSP meta on every page; served HTML has no inline scripts, styles or event handlers",
     "ac": "NFR-05",
     "result": "PASS",
     "detail": "7 pages OK"
@@ -123,7 +123,7 @@
     "name": "Performance: total transferred size per page < 500 KB",
     "ac": "NFR-06",
     "result": "PASS",
-    "detail": "max 7.2 KB ({\"index\": 7.2, \"education\": 7.2, \"projects\": 7.2, \"interests\": 7.2, \"plans\": 5.1, \"contact\": 3.4})"
+    "detail": "max 10.0 KB ({\"index\": 10.0, \"education\": 10.0, \"projects\": 10.0, \"interests\": 10.0, \"plans\": 10.0, \"contact\": 3.4})"
   },
   {
     "id": "TC-19",

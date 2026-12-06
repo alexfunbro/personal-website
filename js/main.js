@@ -166,6 +166,78 @@
     for (var j = 0; j < items.length; j++) { observer.observe(items[j]); }
   }
 
+  /* ---------- wobbly letters: split headings into spans after every language change ---------- */
+  function splitLetters() {
+    var heads = document.querySelectorAll(".wiggle");
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      var text = h.textContent;
+      h.setAttribute("aria-label", text);
+      while (h.firstChild) { h.removeChild(h.firstChild); }
+      var words = text.split(" ");
+      var index = 0;
+      for (var w = 0; w < words.length; w++) {
+        if (w > 0) {
+          var space = document.createElement("span");
+          space.className = "sp";
+          space.setAttribute("aria-hidden", "true");
+          space.textContent = " ";
+          h.appendChild(space);
+        }
+        var word = document.createElement("span");
+        word.className = "word";           // keeps a word on one line
+        word.setAttribute("aria-hidden", "true");
+        var chars = Array.from(words[w]);
+        for (var c = 0; c < chars.length; c++) {
+          var span = document.createElement("span");
+          span.className = "ch";
+          span.textContent = chars[c];
+          span.style.setProperty("--i", String(index++));
+          word.appendChild(span);
+        }
+        h.appendChild(word);
+      }
+    }
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  function setupProgress() {
+    var bar = document.querySelector(".progress");
+    if (!bar) { return; }
+    var ticking = false;
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  /* ---------- cursor glow (mouse / trackpad only, never with reduced motion) ---------- */
+  function setupCursor() {
+    if (!window.matchMedia("(pointer: fine)").matches) { return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    var dot = document.createElement("div");
+    dot.className = "cursor-glow";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.appendChild(dot);
+    var x = -100, y = -100, cx = -100, cy = -100;
+    document.addEventListener("pointermove", function (e) {
+      x = e.clientX; y = e.clientY;
+      var hot = e.target.closest && e.target.closest("a, button, .card, input, textarea");
+      dot.classList.toggle("hot", !!hot);
+    });
+    (function loop() {
+      cx += (x - cx) * 0.22;
+      cy += (y - cy) * 0.22;
+      dot.style.transform = "translate(" + cx + "px," + cy + "px)";
+      window.requestAnimationFrame(loop);
+    })();
+  }
+
   /* ---------- footer year ---------- */
   function setYear() {
     var el = document.getElementById("year");
@@ -182,7 +254,10 @@
     markActiveLink();
     setupMenu();
     setYear();
+    document.addEventListener("languagechange", splitLetters);
     applyLanguage(resolveLanguage());
     setupReveal();
+    setupProgress();
+    setupCursor();
   });
 })();
